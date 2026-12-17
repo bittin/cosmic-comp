@@ -509,6 +509,15 @@ impl CosmicStack {
         self.0.with_program(|p| p.windows.clone().into_iter())
     }
 
+    pub fn set_fullscreen<S>(&self, window: &S, fullscreen: bool)
+    where
+        CosmicSurface: PartialEq<S>,
+    {
+        if let Some(window) = self.surfaces().find(|s| s == window) {
+            window.set_fullscreen(fullscreen);
+        }
+    }
+
     pub fn focus_under(
         &self,
         mut relative_pos: Point<f64, Logical>,
@@ -1485,6 +1494,15 @@ impl KeyboardTarget<State> for CosmicStack {
                 KeyboardTarget::key(&p.windows[p.active], seat, data, key, state, serial, time)
             }
         })
+    }
+    fn key_repeat(
+        &self,
+        _seat: &Seat<State>,
+        _data: &mut State,
+        _key: KeysymHandle<'_>,
+        _serial: Serial,
+        _time: InputTime,
+    ) {
     }
     fn modifiers(
         &self,
